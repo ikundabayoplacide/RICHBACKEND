@@ -2,6 +2,8 @@
 	"compilerOptions": {
 		"target": "ESNext",
 		"module": "CommonJS",
+		"lib": ["ESNext"],
+		"types": ["node"],
 		"experimentalDecorators": true,
 		"resolveJsonModule": true,
 		"emitDecoratorMetadata": true,
