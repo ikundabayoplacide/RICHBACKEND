@@ -32,7 +32,8 @@ const allowedOrigins = [
   "https://richubuzima.rw",
   "https://api.richubuzima.rw",
   "http://localhost:8080",
-  "https://backend.richubuzima.rw"
+  "https://backend.richubuzima.rw",
+  "https://richfrontend-fawn.vercel.app"
 ];
 
 const corsOptions: cors.CorsOptions = {
