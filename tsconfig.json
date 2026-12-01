@@ -3,6 +3,7 @@
 		"target": "ESNext",
 		"module": "CommonJS",
 		"lib": ["ESNext"],
+		"types": ["node"],
 		"typeRoots": ["./node_modules/@types"],
 		"experimentalDecorators": true,
 		"resolveJsonModule": true,
