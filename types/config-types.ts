@@ -9,6 +9,7 @@ export interface Config {
       callbackURL: string;
     };
     database: {
+        url?: string;
         host: string;
         port: number;
         user: string;
