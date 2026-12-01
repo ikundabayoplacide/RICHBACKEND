@@ -1,4 +1,4 @@
-import { DataTypes, Model, Transaction } from 'sequelize';
+import { DataTypes, Model, Transaction, Op } from 'sequelize';
 import sequelize from '../config/database';
 import { IUserAttributes, IUserCreationAttributes, IUserInstance } from '../types/user-types';
 import { Role } from './role';
@@ -133,13 +133,10 @@ User.init({
   email: {
     type: DataTypes.STRING,
     allowNull: true,
-    unique: true,
     validate: {
-      // Validate email format only when provided
       isEmailOrNull(value: unknown) {
         const v = value as string | null | undefined;
         if (v === null || v === undefined || v === '') return;
-        // Basic email format check; avoids requiring external validator import
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!re.test(v)) {
           throw new Error('Invalid email format');
@@ -160,7 +157,6 @@ User.init({
   phone: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true,
     comment: "Phone field is required."
   },
   // Community Health Worker optional fields
@@ -272,7 +268,6 @@ User.init({
   googleId: {
     type: DataTypes.STRING,
     allowNull: true,
-    unique: true,
   },
 
   // New fields:
@@ -312,7 +307,11 @@ User.init({
   modelName: 'User',
   tableName: 'users',
   timestamps: true,
-  indexes:[]
+  indexes: [
+    { unique: true, fields: ['email'] },
+    { unique: true, fields: ['phone'] },
+    { unique: true, fields: ['googleId'] },
+  ]
 });
 
 export { User };
